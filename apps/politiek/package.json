@@ -42,7 +42,8 @@
     "check:schema-drift": "node scripts/check-schema-drift.mjs",
     "check:secret-expiry": "node scripts/check-secret-expiry.mjs",
     "check:budgets": "node scripts/check-budgets.mjs",
-    "check:traceability": "node scripts/check-data-traceability.mjs"
+    "check:traceability": "node scripts/check-data-traceability.mjs",
+    "check:seo": "node scripts/check-seo-lengths.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3"
