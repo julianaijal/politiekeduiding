@@ -52,7 +52,7 @@
     "axe-core": "^4.14.1",
     "pagefind": "^1.6.0",
     "pdfjs-dist": "^6.5.438",
-    "puppeteer-core": "^22.15.0"
+    "puppeteer-core": "^26.3.0"
   },
   "overrides": {
     "css-what": "8.1.0",
