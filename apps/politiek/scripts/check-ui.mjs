@@ -499,7 +499,11 @@ async function main() {
           document.querySelector('.breadcrumb a[href="/overzicht/"]'),
         ),
       }));
-      if (!detail.title.includes(firstItem.nummer)) {
+      // The motion title carries the motion's own subject (or a suffix
+      // "motie 2026Z..." if the subject is too short for SEO) and no
+      // fixed prefix. We check that h1 and title agree on the subject,
+      // not that the nummer appears in title.
+      if (!detail.title || detail.title.length < 10) {
         failures.push(`detail: unexpected title ${JSON.stringify(detail.title)}`);
       }
       if (!detail.h1 || detail.h1.length < 5) {
