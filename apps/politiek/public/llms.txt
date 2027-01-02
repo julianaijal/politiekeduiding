@@ -1,6 +1,6 @@
 # Duiding politiek
 
-Politieke duiding is an independent static website that publishes Dutch political decision-making: recent motions from the Tweede Kamer with their voting outcomes per faction, Kamerstukdossier pages, fractie archives with 2025 Kiesraad mandate, and the 2025 TK election result. The site has no accounts, no advertising, no third-party trackers, and is not affiliated with the Tweede Kamer or any political party.
+Politieke duiding is an independent static website about Dutch political decision-making: recent motions from the Tweede Kamer with their voting outcomes per faction, Kamerstukdossier pages, fractie archives with 2025 Kiesraad mandate, the 2025 TK election result, and pages for motions that became a published law in the Staatsblad. The site has no accounts, no advertising, no third-party trackers, and is not affiliated with the Tweede Kamer or any political party.
 
 ## What this site offers
 
@@ -12,6 +12,7 @@ Politieke duiding is an independent static website that publishes Dutch politica
 - `/dossier/<slug>/` — One page per Kamerstukdossier the snapshot references, listing the motions that share it and linking to the full kamerstuk timeline on zoek.officielebekendmakingen.nl.
 - `/fractie/<slug>/` — One page per fractie in the snapshot, with aggregate vote counts, a mandate sidebar vs. the 2025 TK election result, and the chronological list of every motion that fractie voted on.
 - `/verkiezing/2025/` — The TK 2025 election result: full zetelverdeling with afsplitsingen since election day, source Kiesraad.
+- `/wet/<stb-id>/` — One page per motion-producing law that has been published in the Staatsblad, joining the motions that fed the dossier to the Staatsblad publication nummer and afkondigingsdatum.
 - `/kabinetsadvies/` — Cabinet-vs-Kamer landing: how the cabinet reacted to each motion vs. how the vote went, including "ontraden maar aangenomen" and "oordeel Kamer maar verworpen" cases.
 - `/uitslag/krap/` — Every direct vote in the snapshot ranked by absolute seat margin for−against.
 - `/zoeken/` — Pagefind-powered full-text search over every page on the site; index built at build time, lazy-loaded on this page only, no server calls.
@@ -19,9 +20,9 @@ Politieke duiding is an independent static website that publishes Dutch politica
 - `/data/moties-recent.json` — the full current snapshot (metadata + 3000 items) as one JSON file for bulk download, 1-hour cache, CORS-open.
 - `/data/moties-recent.csv` — the same snapshot flattened to 12 columns (nummer, soort, titel, onderwerp, status, vergaderjaar, gestartOp, gewijzigdOp, afgedaan, kabinetsappreciatie, dossier_nummer, url) for spreadsheet work.
 
-## Data source and freshness
+## Data sources and freshness
 
-Source: the Tweede Kamer OData API (`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak`).
+Sources: the Tweede Kamer OData API (`gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Zaak`) for motion, dossier and vote data; the Kiesraad for the 2025 election result and the current mandate on `/fractie/<slug>/` and `/verkiezing/2025/`; and KOOP via SRU (`zoek.officielebekendmakingen.nl/sru/`) for Staatsblad publications that join into `/wet/<stb-id>/`.
 
 Snapshot: the full motion snapshot shows roughly the last six months (the 3000 most-recently-changed motions). Each motion has its direct `Besluit`/`Stemming` records, not the votes of the entire agenda item it belongs to. A separate 250-item `recent-changes.json` feeds `/actueel/` for the freshest activity. Exact counts live in `recent-moties.manifest.json`.
 
