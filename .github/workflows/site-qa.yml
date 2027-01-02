@@ -51,7 +51,7 @@ jobs:
           cache-dependency-path: apps/politiek/package-lock.json
 
       - name: Setup Chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
         id: setup-chrome
 
       - name: Install app dependencies
@@ -90,7 +90,7 @@ jobs:
           cache-dependency-path: apps/politiek/package-lock.json
 
       - name: Setup Chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
         id: setup-chrome
 
       - name: Install app dependencies
