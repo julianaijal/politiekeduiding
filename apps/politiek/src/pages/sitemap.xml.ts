@@ -1,6 +1,7 @@
 import data from "../data/recent-moties.json";
 import wetData from "../data/wet-koppeling.json";
 import { debateName, debateSlug, factionSlug } from "../lib/motion-text.mjs";
+import { listStaticRoutes } from "../lib/static-routes.mjs";
 
 const base = "https://politiekeduiding.nl";
 const fetchedAtIso = new Date(data.fetchedAt).toISOString();
@@ -73,21 +74,22 @@ interface Url {
   lastmod: string;
 }
 
+// Static routes are discovered by scanning src/pages/ for non-dynamic
+// `.astro` files. Add a new .astro file under src/pages/ and it lands
+// in the sitemap on the next build with no extra entry here.
+const staticRoutes: string[] = listStaticRoutes();
+
+// `/overzicht/[uitslag]/` is a dynamic route with a closed set of
+// values — list the three here so they land in the sitemap too.
+const uitslagVariants = [
+  "/overzicht/aangenomen/",
+  "/overzicht/verworpen/",
+  "/overzicht/zonder-stemming/",
+];
+
 const urls: Url[] = [
-  { path: "/", lastmod: fetchedAtIso },
-  { path: "/actueel/", lastmod: fetchedAtIso },
-  { path: "/overzicht/", lastmod: fetchedAtIso },
-  { path: "/overzicht/aangenomen/", lastmod: fetchedAtIso },
-  { path: "/overzicht/verworpen/", lastmod: fetchedAtIso },
-  { path: "/overzicht/zonder-stemming/", lastmod: fetchedAtIso },
-  { path: "/privacy/", lastmod: fetchedAtIso },
-  { path: "/zoeken/", lastmod: fetchedAtIso },
-  { path: "/methodologie/", lastmod: fetchedAtIso },
-  { path: "/verkiezing/2025/", lastmod: fetchedAtIso },
-  { path: "/dossier/", lastmod: fetchedAtIso },
-  { path: "/fractie/", lastmod: fetchedAtIso },
-  { path: "/kabinetsadvies/", lastmod: fetchedAtIso },
-  { path: "/uitslag/krap/", lastmod: fetchedAtIso },
+  ...staticRoutes.map((path) => ({ path, lastmod: fetchedAtIso })),
+  ...uitslagVariants.map((path) => ({ path, lastmod: fetchedAtIso })),
   ...wetData.wetten.map((w: { stbId: string }) => ({
     path: `/wet/${String(w.stbId).toLowerCase()}/`,
     lastmod: new Date(wetData.fetchedAt).toISOString(),

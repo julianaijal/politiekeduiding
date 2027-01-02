@@ -173,12 +173,13 @@ async function expectedIndexableCount() {
   }
   const wetData = readJson(path.resolve(appRoot, "src/data/wet-koppeling.json"));
   const wetten = Array.isArray(wetData?.wetten) ? wetData.wetten.length : 0;
-  // Static page count: home, actueel, overzicht, privacy, zoeken,
-  // methodologie, verkiezing/2025, kabinetsadvies, uitslag/krap,
-  // dossier (index), fractie (index), plus 3 uitslag landings. Update
-  // this literal only when a new site-level route is added. Routes
-  // keyed off the data stay dynamic.
-  const staticPages = 11 + 3;
+  const { listStaticRoutes } = await import(
+    `file://${path.resolve(appRoot, "src/lib/static-routes.mjs")}`
+  );
+  // Static routes come from scanning src/pages/ for non-dynamic .astro
+  // files; the 3 uitslag-landings sit under `overzicht/[uitslag].astro`
+  // which is dynamic, so they are counted explicitly here.
+  const staticPages = listStaticRoutes().length + 3;
   return staticPages + debates.size + fracties.size + dossiers.size + data.items.length + wetten;
 }
 
