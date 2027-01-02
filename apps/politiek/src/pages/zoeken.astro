@@ -49,6 +49,9 @@ const metaDescription = "Doorzoek elke motie, debat en fractie in de huidige sna
 
       <div class="container search-wrap" data-pagefind-ignore>
         <div id="search"></div>
+        <p id="exact-match" class="exact-match" hidden>
+          <a id="exact-match-link" href="#" rel="bookmark"></a>
+        </p>
         <noscript>
           <p class="no-js">
             Zonder JavaScript werkt zoeken niet. Gebruik dan de filters op
@@ -77,7 +80,7 @@ const metaDescription = "Doorzoek elke motie, debat en fractie in de huidige sna
           resetStyles: false,
           excerptLength: 24,
           translations: {
-            placeholder: "Zoek op onderwerp, indiener, debat…",
+            placeholder: "Zoek op onderwerp, indiener, debat, of plak een motie-nummer (2026Z…)",
             clear_search: "Wissen",
             load_more: "Toon meer resultaten",
             search_label: "Zoek op Duiding politiek",
@@ -90,6 +93,37 @@ const metaDescription = "Doorzoek elke motie, debat en fractie in de huidige sna
             searching: "Zoeken naar [SEARCH_TERM]…",
           },
         });
+
+        const NUMMER_RE = /\b(20\d{2}Z\d{1,7})\b/i;
+        const exactMatch = document.getElementById("exact-match");
+        const exactLink = document.getElementById("exact-match-link");
+        const update = (value) => {
+          const match = (value || "").match(NUMMER_RE);
+          if (!match || !exactMatch || !exactLink) {
+            if (exactMatch) exactMatch.hidden = true;
+            return;
+          }
+          const nummer = match[1].toUpperCase();
+          exactLink.href = "/moties/" + nummer + "/";
+          exactLink.textContent = "Direct naar motie " + nummer + " →";
+          exactMatch.hidden = false;
+        };
+        const container = document.getElementById("search");
+        if (container) {
+          container.addEventListener("input", (event) => {
+            const target = event.target;
+            if (target instanceof HTMLInputElement) update(target.value);
+          });
+          container.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter") return;
+            const target = event.target;
+            if (!(target instanceof HTMLInputElement)) return;
+            const match = (target.value || "").match(NUMMER_RE);
+            if (!match) return;
+            event.preventDefault();
+            window.location.href = "/moties/" + match[1].toUpperCase() + "/";
+          });
+        }
       });
     </script>
 
@@ -123,6 +157,22 @@ const metaDescription = "Doorzoek elke motie, debat en fractie in de huidige sna
         padding: 16px;
         border: 1px dashed var(--line);
         border-radius: var(--radius);
+      }
+      .exact-match {
+        margin: 16px 0 0;
+        padding: 12px 16px;
+        background: var(--band);
+        border-left: 3px solid var(--ink);
+        border-radius: 4px;
+      }
+      .exact-match a {
+        color: inherit;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .exact-match a:hover,
+      .exact-match a:focus {
+        text-decoration: underline;
       }
 
       /* Style overrides for PagefindUI to match the site. */
