@@ -320,7 +320,7 @@ Current pipeline count: 1 (TK OData → Worker → D1 → site). After Wave 3.B 
    - A3. ECLI-links — skipped (regex found 0 hits in current fulltext).
    - A4. Dossier-context — `/dossier/<slug>/` canonical + "Hoort bij Dossier X" band (PR #105). **Shipped 26-12-2026.**
    - Wave 3.A status: 2 shipped (A2, A4), 1 skipped (A3), 1 awaiting post-recess measurement (A1).
-4. **Scope-copy rewrite.** Tagline, hero copy, `/privacy/`, `llms.txt` and `/about`-equivalents need a pass once Wave 3.A canonical pages exist: the site is now "politieke besluitvorming in NL", not "TK-moties". Navigation also grows (`Verkiezingen`, `Wetten`, `Gemeenten` as new top-level items).
+4. **Scope-copy rewrite.** Home hero/meta, `/privacy/` and `llms.txt` shipped 02-01-2027 with the broader framing: the site covers motions, dossiers, fracties, the 2025 election and Staatsblad-wetten, fed from TK OData, Kiesraad and KOOP SRU. Navigation growth (top-level `Verkiezingen`, `Wetten`, `Gemeenten` items) is deferred per-source: `Wetten` needs a `/wet/` index page alongside the 7 existing `/wet/<stb-id>/` leaves; `Verkiezingen` needs more than the single 2025 page to justify an index; `Gemeenten` waits on Wave 3.B.
 5. **Deeper layer.** Pagefind is live at `/zoeken/` and motion full-text is indexed. Legal review of `/privacy/` remains open. Sitemap/robots and structured data are in place. Detail pages can still be simplified where the data warrants it.
 6. **Domain migration to politiekeduiding.nl** (phases 1-6 shipped 30-12-2026, phase 7 deferred — see DEC-007).
    - **Phase 1 — CF zone added** (done 30-12-2026). `politiekeduiding.nl` added as new Cloudflare zone on the existing account. CF scanned 6 TransIP-default DNS records (A/AAAA to parking IP, CNAME www, MX/SPF/DMARC placeholders) and imported them. Assigned nameservers: `alice.ns.cloudflare.com`, `konnor.ns.cloudflare.com`.
@@ -483,6 +483,7 @@ Chronological record of PRs and commits that moved the project state, not the fu
 
 ### 2027-01-02
 
+- **Scope-copy broadened**: home hero, meta/OG descriptions, `/privacy/` and `llms.txt` now frame the site as "politieke besluitvorming in Nederland" spanning TK-moties, dossiers, fracties, the 2025 verkiezing and Staatsblad-wetten, with the three underlying data sources (TK OData, Kiesraad, KOOP SRU) named explicitly. Navigation growth (top-level `Verkiezingen`, `Wetten`, `Gemeenten` items) deferred until each has enough pages to justify an index, see Next steps item 4.
 - **Pagefind faceting and exact-match shipped**: `/zoeken/` now surfaces pagetype, uitslag, jaar and fractie facets; Header, Footer and "Andere moties" cross-refs are ignored so the index is scoped to each page's own content; a pasted `2026Z…` in the search input shows a "Direct naar motie X →" shortcut above the results and Enter navigates there. Deterministic checks cover the flow in `check:ui` and `/zoeken/` now sits in the `check:a11y` axe run. One follow-up from the Phase 1 still-to-do remains: collapse the two search entry points (overzicht input vs `/zoeken/`) to a single canonical surface. Product decision, not a pure engineering task.
 
 ### 2026-12-31
