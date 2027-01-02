@@ -297,6 +297,11 @@ const outcomeAbstract = hasVote
   : `Geen directe stemming in deze snapshot${
       kabinetRaw ? `. Kabinetsappreciatie: ${kabinetRaw.toLowerCase()}` : ""
     }.`;
+
+const facetUitslag = outcome
+  ? outcome.charAt(0).toUpperCase() + outcome.slice(1)
+  : "Zonder stemming";
+const facetYear = submittedIso ? submittedIso.slice(0, 4) : "";
 const debateTitle = debateName(item);
 const creativeWorkData = {
   "@context": "https://schema.org",
@@ -347,6 +352,9 @@ const creativeWorkData = {
     <Header />
 
     <main id="inhoud" tabindex="-1">
+      <div hidden data-pagefind-filter="pagetype:Motie"></div>
+      <div hidden data-pagefind-filter={`uitslag:${facetUitslag}`}></div>
+      {facetYear ? <div hidden data-pagefind-filter={`jaar:${facetYear}`}></div> : null}
       <section class="hero">
         <div class="container hero-inner">
           <nav class="breadcrumb" aria-label="Kruimelpad">
@@ -525,7 +533,7 @@ const creativeWorkData = {
       </section>
 
       {otherPreview.length > 0 ? (
-        <section class="other-debate" aria-labelledby="meer-kop">
+        <section class="other-debate" aria-labelledby="meer-kop" data-pagefind-ignore>
           <div class="container">
             <h2 id="meer-kop">Andere moties bij dit debat</h2>
             <ul class="motion-list">
@@ -557,7 +565,7 @@ const creativeWorkData = {
       ) : null}
 
       {otherSameApprecUitkomstPreview.length > 0 ? (
-        <section class="other-combo" aria-labelledby="combo-kop">
+        <section class="other-combo" aria-labelledby="combo-kop" data-pagefind-ignore>
           <div class="container">
             <h2 id="combo-kop">Andere moties met kabinetsadvies "{kabinetRaw}" en uitkomst {currentUitkomst.toLowerCase()}</h2>
             <ul class="motion-list">
@@ -589,7 +597,7 @@ const creativeWorkData = {
       ) : null}
 
       {otherSameSubmitterPreview.length > 0 ? (
-        <section class="other-submitter" aria-labelledby="submitter-kop">
+        <section class="other-submitter" aria-labelledby="submitter-kop" data-pagefind-ignore>
           <div class="container">
             <h2 id="submitter-kop">Andere moties van {submitter}</h2>
             <ul class="motion-list">

@@ -207,6 +207,8 @@ const sideLabel = {
     <Header />
 
     <main id="inhoud" tabindex="-1">
+      <div hidden data-pagefind-filter="pagetype:Fractie"></div>
+      <div hidden data-pagefind-filter={`fractie:${naam}`}></div>
       <section class="hero">
         <div class="container hero-inner">
           <nav class="crumbs" aria-label="Kruimelpad">
