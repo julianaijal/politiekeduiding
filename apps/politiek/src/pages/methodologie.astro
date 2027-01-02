@@ -1,0 +1,219 @@
+---
+import tokensCss from "../styles/tokens.css?raw";
+import Header from "../components/Header.astro";
+import Favicons from "../components/Favicons.astro";
+import Footer from "../components/Footer.astro";
+
+const updated = "2 januari 2027";
+const canonicalUrl = "https://politiekeduiding.nl/methodologie/";
+const metaDescription = "Hoe duiding politiek telt: welke documentsoort meetelt als motie, welke besluitSoort-woorden op 'aangenomen' of 'verworpen' mappen, wanneer een stemming hoofdelijk is, wat 'ontraden maar aangenomen' betekent, hoe krapste stemmingen worden gerangschikt en welk SRU-veld Staatsblad-wetten aan kamerstukdossiers koppelt.";
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={metaDescription}>
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href={canonicalUrl}>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Methodologie, hoe duiding politiek telt">
+    <meta property="og:description" content={metaDescription}>
+    <meta property="og:url" content={canonicalUrl}>
+    <meta property="og:image" content="https://politiekeduiding.nl/og-default.svg">
+    <meta property="og:image:type" content="image/svg+xml">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ECEDEE">
+    <Favicons />
+    <link rel="preload" href="/fonts/SchibstedGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin>
+    <title>Methodologie, hoe duiding politiek telt</title>
+    <style set:html={tokensCss}></style>
+  </head>
+  <body>
+    <Header />
+
+    <main id="inhoud" tabindex="-1">
+      <article class="container methode">
+        <h1>Methodologie</h1>
+        <p class="meta">Laatste update: {updated}.</p>
+
+        <p class="intro">
+          Deze pagina zet op een plek welke regels duiding politiek gebruikt
+          om uit de open data van de Tweede Kamer, Kiesraad en KOOP een
+          leesbare site te maken. Elke regel staat ook in de broncode van
+          de site. Twijfel je over een cijfer, dan is de regel hier de
+          enige plek waar het uitgeschreven staat.
+        </p>
+
+        <h2>Welke documenten tellen als motie</h2>
+        <p>
+          De snapshot die de site bouwt komt uit één OData-call op de Tweede
+          Kamer ZaakAPI met <code>$filter=Soort eq 'Motie'</code> en
+          <code>$orderby=GewijzigdOp desc</code>. Amendementen, wetsvoorstellen,
+          nota's van wijziging, initiatiefnota's en andere Zaak-soorten komen
+          er dus niet in. Een motie die is ingetrokken voor stemming blijft
+          wel staan met een leeg <code>stemmingen</code>-veld en een
+          zichtbaar status-label.
+        </p>
+        <p>
+          In de huidige snapshot zijn dat 3000 moties, grofweg de laatste
+          zes maanden. De bron heeft er 67170 in totaal. De moties daarbuiten
+          bestaan, ze staan alleen niet op deze site.
+        </p>
+
+        <h2>Wanneer een motie "aangenomen" of "verworpen" heet</h2>
+        <p>
+          Elke motie heeft nul of meer <code>Besluit</code>-records en elk
+          besluit heeft een <code>BesluitSoort</code>-veld. De site kijkt
+          naar het eerste directe besluit van het type "Stemmen" en mapt
+          dat op drie buckets:
+        </p>
+        <ul>
+          <li><strong>Aangenomen</strong>, als <code>besluitSoort</code> het woord "aangenomen" bevat.</li>
+          <li><strong>Verworpen</strong>, als het woord "verworpen" bevat.</li>
+          <li><strong>Zonder stemming</strong>, in elk ander geval: geen besluit, een besluit zonder stemming, of een ingetrokken motie.</li>
+        </ul>
+        <p>
+          "Ingetrokken" staat los in de groepering op <code>/overzicht/</code>
+          maar wordt op detailpagina's onder "Zonder stemming" getoond omdat
+          het de stemming zelf betreft. De telling op de homepage volgt
+          dezelfde drie-bucket-indeling.
+        </p>
+
+        <h2>Fractie of lid: hoofdelijk versus reguliere stemming</h2>
+        <p>
+          Een stemming in de Tweede Kamer kent twee vormen. Bij een reguliere
+          stemming ("bij handopsteken" of "zitten en opstaan") wordt de stem
+          per fractie vastgelegd en krijgt elke fractie het volledige aantal
+          zetels toegekend aan één kant. Bij een hoofdelijke stemming stemt
+          elk lid afzonderlijk en kan binnen één fractie een verdeling
+          ontstaan. De site herkent dit aan <code>stemmingSoort ===
+          "Hoofdelijk"</code> en toont dan de zetelsplit uit het
+          <code>verdeling</code>-object op de fractie: zetels voor, zetels
+          tegen en zetels niet deelgenomen.
+        </p>
+        <p>
+          Individuele namen staan niet op de site, ook niet bij hoofdelijke
+          stemmingen. De data bevat ze, maar duiding publiceert de stem op
+          fractie-niveau met een eventuele verdeling binnen de fractie.
+        </p>
+
+        <h2>Kabinetsadvies × uitkomst</h2>
+        <p>
+          Voor elke motie legt het kabinet een <code>kabinetsappreciatie</code>
+          vast, meestal "Ontraden" of "Oordeel Kamer". De Kamer kan dat advies
+          negeren. De kruising levert vier interessante combinaties:
+        </p>
+        <ul>
+          <li><strong>Ontraden, aangenomen</strong>: het kabinet raadde af, de Kamer deed het toch.</li>
+          <li><strong>Ontraden, verworpen</strong>: het kabinet raadde af, de Kamer volgde.</li>
+          <li><strong>Oordeel Kamer, aangenomen</strong>: neutraal advies, motie haalt het.</li>
+          <li><strong>Oordeel Kamer, verworpen</strong>: neutraal advies, motie haalt het niet.</li>
+        </ul>
+        <p>
+          <code>/kabinetsadvies/</code> toont de volledige kruistabel; de
+          frontpagina licht specifiek "Ontraden maar aangenomen" en "Oordeel
+          Kamer maar verworpen" uit, want daar zit de spanning tussen
+          advies en uitslag. Bij "Ontijdig", "Overbodig", "Ontraden, tenzij
+          gewijzigd" en een handjevol andere waarden valt de motie in de
+          restcategorie; de kruistabel toont ze apart, de frontpagina
+          niet.
+        </p>
+
+        <h2>Krapste stemming</h2>
+        <p>
+          De ranglijst op <code>/uitslag/krap/</code> en het "krapste stemming"-blok
+          op de homepage werken op één formule: de absolute zetelmarge
+          <code>|voor − tegen|</code> per direct besluit. Een stemming waar
+          "niet deelgenomen" hoog is telt even zwaar als een stemming zonder
+          afwezigen. Een gelijke marge wordt gebroken op datum, nieuwste
+          eerst. De aanname is dat marge de visuele spanning van een uitslag
+          draagt, niet participatie.
+        </p>
+        <p>
+          Voor een meerderheid zijn 76 van 150 zetels nodig. Een stemming met
+          76 voor tegen 74 tegen heet daarom krap-aangenomen, een met 75 voor
+          tegen 75 tegen zou theoretisch verloren zijn ("staking van
+          stemmen" betekent verworpen) maar komt in deze snapshot niet voor.
+        </p>
+
+        <h2>Motie wordt wet: de Staatsblad-koppeling</h2>
+        <p>
+          Een motie hoort bij een <code>Kamerstukdossier</code>. Wordt dat
+          dossier uiteindelijk wet, dan publiceert KOOP (Kennis- en
+          Exploitatiecentrum Officiële Overheidspublicaties) die wet in het
+          Staatsblad. De koppeling loopt via het SRU-veld
+          <code>w.behandeldDossier</code> op Staatsblad-records, niet via
+          <code>w.dossiernummer</code> (dat is het eigen-dossier-nummer op
+          Kamerstuk-records en matcht niets op Staatsblad). De
+          <code>/wet/&lt;stb-id&gt;/</code>-pagina's en de "Deze motie werd wet"-band
+          op motie-detail draaien op die koppeling.
+        </p>
+        <p>
+          Eén bekende beperking: onze snapshot toont alleen moties van de
+          laatste zes maanden, zodat een wet uit 2023 wel een eigen
+          <code>/wet/</code>-pagina krijgt maar niet alle moties die in 2023
+          aan dat dossier werkten. De paginawijzer vertelt dat erbij.
+        </p>
+
+        <h2>Wat deze pagina niet probeert</h2>
+        <p>
+          Duiding geeft geen inhoudelijk oordeel over een motie en
+          interpreteert geen fractie-standpunten. Een stem voor is een stem
+          voor; waarom de fractie zo stemde staat niet in de data. De
+          getallen en rubriceringen hier zijn mechanisch. Voor de officiële
+          tekst telt het document van de Kamer of de publicatie in het
+          Staatsblad zelf.
+        </p>
+      </article>
+    </main>
+
+    <Footer />
+
+    <style>
+      .methode {
+        padding-top: 48px;
+        padding-bottom: 72px;
+        max-width: 48rem;
+      }
+      .methode h1 {
+        margin: 0;
+        font-size: clamp(min(2.25rem, 14vw), 5vw, 3.75rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+      .methode .meta {
+        margin: 12px 0 28px;
+        color: var(--muted);
+      }
+      .methode .intro {
+        font-size: 1.125rem;
+        line-height: 1.5;
+      }
+      .methode h2 {
+        margin: 32px 0 10px;
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .methode p,
+      .methode ul {
+        margin: 12px 0;
+      }
+      .methode ul {
+        padding-left: 1.25rem;
+      }
+      .methode code {
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: var(--band);
+        font-size: 0.9em;
+      }
+    </style>
+  </body>
+</html>

@@ -16,6 +16,7 @@ Politieke duiding is an independent static website about Dutch political decisio
 - `/kabinetsadvies/` — Cabinet-vs-Kamer landing: how the cabinet reacted to each motion vs. how the vote went, including "ontraden maar aangenomen" and "oordeel Kamer maar verworpen" cases.
 - `/uitslag/krap/` — Every direct vote in the snapshot ranked by absolute seat margin for−against.
 - `/zoeken/` — Pagefind-powered full-text search over every page on the site; index built at build time, lazy-loaded on this page only, no server calls.
+- `/methodologie/` — Counting rules in one place: which Soort-values count as motie, how besluitSoort maps to aangenomen/verworpen/zonder stemming, hoofdelijk vs regulier voting, kabinetsadvies × uitkomst combinations, the zetelmarge formula behind /uitslag/krap/, and the `w.behandeldDossier` SRU field that joins motions to Staatsblad-wetten.
 - `/privacy/` — How the site handles data (short answer: it doesn't collect any).
 - `/data/moties-recent.json` — the full current snapshot (metadata + 3000 items) as one JSON file for bulk download, 1-hour cache, CORS-open.
 - `/data/moties-recent.csv` — the same snapshot flattened to 12 columns (nummer, soort, titel, onderwerp, status, vergaderjaar, gestartOp, gewijzigdOp, afgedaan, kabinetsappreciatie, dossier_nummer, url) for spreadsheet work.
