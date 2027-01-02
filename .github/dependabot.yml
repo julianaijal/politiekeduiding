@@ -1,0 +1,93 @@
+version: 2
+updates:
+  # Main Astro app.
+  - package-ecosystem: npm
+    directory: /apps/politiek
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Amsterdam
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+      include: scope
+    labels:
+      - dependencies
+      - risk:low
+    groups:
+      astro:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+      puppeteer:
+        patterns:
+          - "puppeteer*"
+      types:
+        patterns:
+          - "@types/*"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # The Node version is pinned through engines in package.json and .nvmrc,
+      # not through a direct dependency, so Dependabot should not open PRs for it.
+      - dependency-name: "node"
+
+  # Cloudflare Worker that polls Tweede Kamer OData into D1.
+  - package-ecosystem: npm
+    directory: /apps/politiek/workers/ingest
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Amsterdam
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+      include: scope
+    labels:
+      - dependencies
+      - worker
+      - risk:low
+    groups:
+      cloudflare:
+        patterns:
+          - "wrangler"
+          - "@cloudflare/*"
+      types:
+        patterns:
+          - "@types/*"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # GitHub Actions in .github/workflows/.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Amsterdam
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(ci)"
+      include: scope
+    labels:
+      - dependencies
+      - ci
+      - risk:low
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
