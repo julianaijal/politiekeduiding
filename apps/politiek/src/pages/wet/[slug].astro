@@ -9,6 +9,7 @@ import SnapshotMarker from "../../components/SnapshotMarker.astro";
 import { splitSubject } from "../../lib/motion-text.mjs";
 import { getMotionTitle } from "../../lib/motion-title.mjs";
 import { wetSlug, motiesInSnapshot, motiesOutsideSnapshot, shortTitle } from "../../lib/wet.mjs";
+import { fitTitle, fitDescription } from "../../lib/seo.mjs";
 
 // One canonical page per Staatsblad-publicatie that is a Wet AND is
 // linked to a dossier that produced at least one motie in the broader
@@ -88,7 +89,14 @@ const externRows = motiesExtern
 const shortName = shortTitle(wet.stbTitel) || wet.stbId;
 const stbNumber = `${wet.jaargang}/${wet.publicatieNummer}`;
 const canonicalUrl = `https://politiekeduiding.nl/wet/${slug}/`;
-const metaDescription = `${shortName} — Staatsblad ${stbNumber}, afgekondigd ${wet.afkondigingsDatum}, gepubliceerd ${wet.publicatieDatum}. ${wet.motieNummers.length} moties bij het behandelde dossier.`;
+const pageTitle = fitTitle({
+  primary: `${shortName}, Stb. ${stbNumber}`,
+  suffix: "Duiding politiek",
+});
+const motieWord = wet.motieNummers.length === 1 ? "motie" : "moties";
+const metaDescription = fitDescription(
+  `${shortName}, Staatsblad ${stbNumber}, afgekondigd ${wet.afkondigingsDatum}, gepubliceerd ${wet.publicatieDatum}. ${wet.motieNummers.length} ${motieWord} bij het behandelde dossier in de huidige snapshot, doorklikbaar naar elke stemming.`,
+);
 
 const dateFormatter = new Intl.DateTimeFormat("nl-NL", {
   day: "numeric",
@@ -118,7 +126,7 @@ const breadcrumbData = {
     <meta name="robots" content="index,follow">
     <link rel="canonical" href={canonicalUrl}>
     <meta property="og:type" content="website">
-    <meta property="og:title" content={`${shortName} — Stb. ${stbNumber}`}>
+    <meta property="og:title" content={pageTitle}>
     <meta property="og:description" content={metaDescription}>
     <meta property="og:url" content={canonicalUrl}>
     <meta property="og:image" content={`${canonicalUrl}og.svg`}>
@@ -129,7 +137,7 @@ const breadcrumbData = {
     <meta name="theme-color" content="#ECEDEE">
     <Favicons />
     <link rel="preload" href="/fonts/SchibstedGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <title>{shortName} (Stb. {stbNumber}) — Duiding politiek</title>
+    <title>{pageTitle}</title>
     <style set:html={tokensCss}></style>
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
   </head>
