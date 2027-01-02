@@ -164,12 +164,12 @@ const websiteData = {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content={`Zoek een motie en zie meteen of hij is aangenomen. ${snapshotCount} recente moties uit de open data van de Tweede Kamer, plus dossiers, fracties en de verkiezing van 2025.`}>
+    <meta name="description" content={`Politieke besluitvorming in Nederland op één plek. Zoek een motie of een wet, zie wie voor en tegen stemde, en volg een dossier van indienen tot Staatsblad. ${snapshotCount} recente moties uit open data van de Tweede Kamer, Kiesraad en KOOP.`}>
     <meta name="robots" content="index,follow">
     <link rel="canonical" href={`${baseUrl}/`}>
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Duiding politiek — wat besloot de Tweede Kamer?">
-    <meta property="og:description" content="Zoek een motie en zie meteen of hij is aangenomen, met hoeveel zetels en welke fracties voor of tegen stemden. Ook: dossiers, fracties en de verkiezing van 2025.">
+    <meta property="og:title" content="Duiding politiek, politieke besluitvorming in Nederland">
+    <meta property="og:description" content="Zoek een motie of een wet, zie welke fracties voor of tegen stemden, en volg een dossier van indienen tot Staatsblad. Open data van de Tweede Kamer, Kiesraad en KOOP, samengebracht tot één leesbare pagina per besluit.">
     <meta property="og:url" content={`${baseUrl}/`}>
     <meta property="og:image" content="https://politiekeduiding.nl/og-default.svg">
     <meta property="og:image:type" content="image/svg+xml">
@@ -191,9 +191,10 @@ const websiteData = {
         <div class="container hero-inner">
           <h1>Wat besloot de politiek?</h1>
           <p class="dek">
-            Zoek een motie en zie meteen of hij is aangenomen, met hoeveel
-            zetels en welke fracties voor of tegen stemden. Daarnaast:
-            dossiers, fracties en de verkiezing van 2025.
+            Zoek een motie of een wet, zie welke fracties voor of tegen
+            stemden, en volg een dossier van indienen tot Staatsblad.
+            Open data van de Tweede Kamer, Kiesraad en KOOP, per besluit
+            samengebracht tot één leesbare pagina.
           </p>
           <form class="search-form" action="/overzicht/" method="get" role="search">
             <label for="zoek">Zoek een motie</label>
@@ -303,9 +304,9 @@ const websiteData = {
           <div class="over-intro">
             <h2 id="over-title">Wat deze site niet weet</h2>
             <p>
-              Alles hier komt uit de open data van de Tweede Kamer, opgehaald op
-              {" "}{fetchedLabel}. Voor besluiten geldt altijd het document van
-              de Kamer zelf.
+              Alles hier komt uit open data van de Tweede Kamer, Kiesraad en
+              KOOP (Staatsblad), opgehaald op {fetchedLabel}. Voor een besluit
+              geldt altijd het document van de bron zelf.
             </p>
           </div>
           <dl class="over-grid">
@@ -315,15 +316,15 @@ const websiteData = {
             </div>
             <div>
               <dt>Wat er daarna gebeurt</dt>
-              <dd>Aangenomen betekent niet dat het al is uitgevoerd.</dd>
+              <dd>Aangenomen betekent niet dat het al is uitgevoerd. Een gepubliceerde wet zegt niets over inwerkingtreding per artikel.</dd>
             </div>
             <div>
               <dt>Oudere moties</dt>
               <dd>Je ziet er {snapshotCount} van de {totalInSource.toLocaleString("nl-NL")}.</dd>
             </div>
             <div>
-              <dt>De Eerste Kamer</dt>
-              <dd>Alleen de Tweede Kamer staat erin.</dd>
+              <dt>Stemmen in de Eerste Kamer</dt>
+              <dd>Die staan in de Handelingen als tekst, niet als gestructureerde stem per fractie. Duiding toont ze nog niet.</dd>
             </div>
           </dl>
         </div>
