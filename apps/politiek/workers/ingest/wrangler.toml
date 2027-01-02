@@ -13,7 +13,7 @@ crons = ["*/5 * * * *"]
 [[d1_databases]]
 binding = "INGEST_DB"
 database_name = "politiek-ingest"
-database_id = "5f8c8f92-3f28-47b6-8712-ba974172de44"
+database_id = "<plak-hier-de-nieuwe-uuid>"
 migrations_dir = "migrations"
 
 # Catch-up queue (DEC-006 reopen 2026-12-31): the live 2026-12-31 run
@@ -38,7 +38,7 @@ max_retries = 5
 [[env.production.d1_databases]]
 binding = "INGEST_DB"
 database_name = "politiek-ingest"
-database_id = "5f8c8f92-3f28-47b6-8712-ba974172de44"
+database_id = "<plak-hier-de-nieuwe-uuid>"
 migrations_dir = "migrations"
 
 [[env.production.queues.producers]]
