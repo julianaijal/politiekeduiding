@@ -10,6 +10,7 @@ import { splitSubject, debateName, debateSlug } from "../../lib/motion-text.mjs"
 import { getMotionTitle } from "../../lib/motion-title.mjs";
 import { groupByDossier } from "../../lib/dossiers.mjs";
 import { eventsForDossier } from "../../lib/timeline.mjs";
+import { fitTitle, fitDescription, truncate, DESC_MAX } from "../../lib/seo.mjs";
 
 // One canonical page per Kamerstukdossier the snapshot references.
 // Shows the dossier's title and status, and every motion in the current
@@ -103,7 +104,17 @@ const dossierNaam = `${dossier.nummer}${dossier.toevoeging ? dossier.toevoeging 
 const dossierStatus = dossier.afgesloten ? "afgesloten" : "lopend";
 const canonicalUrl = `https://politiekeduiding.nl/dossier/${slug}/`;
 const externalDossierUrl = `https://zoek.officielebekendmakingen.nl/dossier/${dossier.nummer}`;
-const metaDescription = `Dossier ${dossierNaam} — ${dossier.titel}. ${total} ${total === 1 ? "motie" : "moties"} in de huidige snapshot. Status: ${dossierStatus}.`;
+const pageTitle = fitTitle({
+  primary: `Dossier ${dossierNaam}, ${dossier.titel}`,
+  suffix: "Duiding politiek",
+});
+const motieWord = total === 1 ? "motie" : "moties";
+const descTail = `. ${total} ${motieWord} in de huidige Tweede Kamer-snapshot, status ${dossierStatus}. ${dossier.hoogsteVolgnummer ? `Volledige dossier op officielebekendmakingen.nl telt ${dossier.hoogsteVolgnummer} stukken.` : "Met doorklik naar elk besluit en de stemming per fractie."}`;
+const descTitleBudget = Math.max(15, DESC_MAX - `Dossier ${dossierNaam} over `.length - descTail.length);
+const descTitle = dossier.titel.length > descTitleBudget
+  ? truncate(dossier.titel, descTitleBudget)
+  : dossier.titel;
+const metaDescription = fitDescription(`Dossier ${dossierNaam} over ${descTitle}${descTail}`);
 
 const dateFormatter = new Intl.DateTimeFormat("nl-NL", {
   day: "numeric",
@@ -132,7 +143,7 @@ const breadcrumbData = {
     <meta name="robots" content="index,follow">
     <link rel="canonical" href={canonicalUrl}>
     <meta property="og:type" content="website">
-    <meta property="og:title" content={`Dossier ${dossierNaam}: ${dossier.titel}`}>
+    <meta property="og:title" content={pageTitle}>
     <meta property="og:description" content={metaDescription}>
     <meta property="og:url" content={canonicalUrl}>
     <meta property="og:image" content={`${canonicalUrl}og.svg`}>
@@ -143,7 +154,7 @@ const breadcrumbData = {
     <meta name="theme-color" content="#ECEDEE">
     <Favicons />
     <link rel="preload" href="/fonts/SchibstedGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin>
-    <title>Dossier {dossierNaam}: {dossier.titel} — Duiding politiek</title>
+    <title>{pageTitle}</title>
     <style set:html={tokensCss}></style>
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
   </head>
