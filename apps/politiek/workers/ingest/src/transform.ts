@@ -35,6 +35,7 @@ export function normalizeMotions(zaken: ODataZaak[]): NormalizedBatch {
       afgedaan: zaak.Afgedaan ? 1 : 0,
       kabinetsappreciatie: zaak.Kabinetsappreciatie,
       verwijderd: zaak.Verwijderd === true ? 1 : 0,
+      document_nummer: zaak.Document?.[0]?.DocumentNummer ?? null,
     });
 
     for (const besluit of zaak.Besluit ?? []) {

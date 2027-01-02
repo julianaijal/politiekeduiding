@@ -113,15 +113,15 @@ const MOTION_INSERT_SQL = `
 INSERT INTO motions (
   id, nummer, soort, titel, citeertitel, onderwerp, status, behandelstatus,
   vergaderjaar, gestart_op, gewijzigd_op, afgedaan, kabinetsappreciatie,
-  verwijderd
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  verwijderd, document_nummer
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `;
 
 const MOTION_UPDATE_SQL = `
 UPDATE motions SET
   nummer = ?, soort = ?, titel = ?, citeertitel = ?, onderwerp = ?, status = ?,
   behandelstatus = ?, vergaderjaar = ?, gestart_op = ?, gewijzigd_op = ?,
-  afgedaan = ?, kabinetsappreciatie = ?, verwijderd = ?,
+  afgedaan = ?, kabinetsappreciatie = ?, verwijderd = ?, document_nummer = ?,
   updated_at = CURRENT_TIMESTAMP
 WHERE id = ?
 `;
@@ -149,8 +149,9 @@ const FACTION_DELETE_SQL = `DELETE FROM factions_per_vote WHERE vote_id = ?`;
 
 const FACTION_INSERT_SQL = `
 INSERT INTO factions_per_vote (
-  vote_id, fractie_id, fractie_naam, zetels, stem, vergissing, persoons
-) VALUES (?, ?, ?, ?, ?, ?, ?)
+  vote_id, fractie_id, fractie_naam, zetels, stem, vergissing, persoons,
+  verdeling_voor, verdeling_tegen, verdeling_niet_deelgenomen, verdeling_overig
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 `;
 
 function motionInsertBinds(row: MotionRow): unknown[] {
@@ -158,6 +159,7 @@ function motionInsertBinds(row: MotionRow): unknown[] {
     row.id, row.nummer, row.soort, row.titel, row.citeertitel, row.onderwerp,
     row.status, row.behandelstatus, row.vergaderjaar, row.gestart_op,
     row.gewijzigd_op, row.afgedaan, row.kabinetsappreciatie, row.verwijderd,
+    row.document_nummer,
   ];
 }
 
@@ -165,7 +167,7 @@ function motionUpdateBinds(row: MotionRow): unknown[] {
   return [
     row.nummer, row.soort, row.titel, row.citeertitel, row.onderwerp, row.status,
     row.behandelstatus, row.vergaderjaar, row.gestart_op, row.gewijzigd_op,
-    row.afgedaan, row.kabinetsappreciatie, row.verwijderd,
+    row.afgedaan, row.kabinetsappreciatie, row.verwijderd, row.document_nummer,
     row.id,
   ];
 }
@@ -275,6 +277,10 @@ export async function upsertBatch(
       faction.stem,
       faction.vergissing,
       faction.persoons,
+      faction.verdeling?.voor ?? null,
+      faction.verdeling?.tegen ?? null,
+      faction.verdeling?.nietDeelgenomen ?? null,
+      faction.verdeling?.overig ?? null,
     ];
     statements.push({
       stmt: db.prepare(FACTION_INSERT_SQL).bind(...binds),

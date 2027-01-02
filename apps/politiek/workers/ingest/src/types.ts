@@ -81,6 +81,11 @@ export interface MotionRow {
   afgedaan: number; // 0/1
   kabinetsappreciatie: string | null;
   verwijderd: number; // 0/1
+  // First Document's DocumentNummer (e.g. "2026D29096"), used by the
+  // snapshot builder to compose the kamerstukken URL. NULL when the
+  // OData response did not include a Document entity, or for rows
+  // ingested before migration 0006.
+  document_nummer: string | null;
 }
 
 export interface VoteRow {
