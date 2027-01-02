@@ -1,4 +1,4 @@
-# duiding.tech
+# politiekeduiding.nl
 
 Live op **[politiekeduiding.nl](https://politiekeduiding.nl)**
 
@@ -27,10 +27,10 @@ pagetype, uitslag, jaar en fractie. De overige cross-source lagen (CBS, Open
 Raadsinformatie, Rechtspraak) staan in Phase 3 van
 [`docs/roadmap.md`](docs/roadmap.md).
 
-Omgeving voor meerdere onderwerpen, dit project begint politiek. Het denken
-over waar het heen gaat staat open in [`docs/roadmap.md`](docs/roadmap.md)
-(thinking-in-progress, geen belofte). De actuele, door CI gegenereerde staat
-in [`docs/status.md`](docs/status.md).
+Het denken over waar het heen gaat staat open in
+[`docs/roadmap.md`](docs/roadmap.md) (thinking-in-progress, geen belofte).
+De actuele, door CI gegenereerde staat in
+[`docs/status.md`](docs/status.md).
 
 ## Architectuur
 
