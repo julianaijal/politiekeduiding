@@ -675,6 +675,47 @@ async function main() {
     }
   }
 
+  {
+    const zoekenPath = `${server.base}/zoeken/`;
+    const { browser, page } = await open(zoekenPath);
+    try {
+      // PagefindUI loads async; wait for its input to exist.
+      await page.waitForSelector(".pagefind-ui__search-input", { timeout: 5000 });
+      await setSearch(page, ".pagefind-ui__search-input", searchNumber);
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const hint = await page.evaluate(() => {
+        const host = document.getElementById("exact-match");
+        const link = document.getElementById("exact-match-link");
+        return {
+          hidden: host?.hidden !== false,
+          href: link?.getAttribute("href") || "",
+          text: link?.textContent?.trim() || "",
+        };
+      });
+      if (hint.hidden) {
+        failures.push("/zoeken: exact-match hint hidden after typing motion number");
+      }
+      if (hint.href !== `/moties/${searchNumber}/`) {
+        failures.push(`/zoeken: exact-match href ${JSON.stringify(hint.href)}, expected /moties/${searchNumber}/`);
+      }
+      if (!hint.text.includes(searchNumber)) {
+        failures.push(`/zoeken: exact-match text ${JSON.stringify(hint.text)} missing motion number`);
+      }
+
+      // And hint disappears when the query no longer matches.
+      await setSearch(page, ".pagefind-ui__search-input", "woningbouw");
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      const cleared = await page.evaluate(
+        () => document.getElementById("exact-match")?.hidden !== false,
+      );
+      if (!cleared) {
+        failures.push("/zoeken: exact-match hint stayed visible for non-motion-number query");
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+
   if (failures.length > 0) {
     console.error("UI check failed:");
     for (const failure of failures) console.error(`- ${failure}`);
@@ -682,7 +723,7 @@ async function main() {
   }
 
   console.log(
-      "UI check passed: / home hero + stat grid + Krapste + debates, /actueel day groups with Toon alle, /overzicht filters + sort + Toon meer with URL state, motion detail pages with site header/footer, large VoteBar and citation copy, SnapshotMarker on motion/fractie/verkiezing (fresh state), /actueel band absent on a fresh snapshot, DossierContext on motion detail + /dossier/<slug>/ page lists sample motion with SnapshotMarker.",
+      "UI check passed: / home hero + stat grid + Krapste + debates, /actueel day groups with Toon alle, /overzicht filters + sort + Toon meer with URL state, motion detail pages with site header/footer, large VoteBar and citation copy, SnapshotMarker on motion/fractie/verkiezing (fresh state), /actueel band absent on a fresh snapshot, DossierContext on motion detail + /dossier/<slug>/ page lists sample motion with SnapshotMarker, /zoeken motion-number exact-match hint appears and clears.",
     );
 }
 

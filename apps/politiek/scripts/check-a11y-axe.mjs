@@ -26,6 +26,7 @@ const defaultUrls = [
   toUrl("file://" + path.resolve(here, "../dist/actueel/index.html")),
   toUrl("file://" + path.resolve(here, "../dist/overzicht/index.html")),
   toUrl("file://" + path.resolve(here, "../dist/privacy/index.html")),
+  toUrl("file://" + path.resolve(here, "../dist/zoeken/index.html")),
   toUrl("file://" + path.resolve(here, `../dist/moties/${snapshot.items[0].nummer}/index.html`)),
 ];
 if (voteItem) {
